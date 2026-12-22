@@ -1,15 +1,14 @@
 init:
-	pip install pipenv --upgrade
-	pipenv install --dev --skip-lock
+	pip install --upgrade pip
+	pip install --editable '.[dev]'
 
 test:
-	pipenv run py.test tests/test.py
+	pytest tests/
 
 dist:
-	python setup.py sdist bdist_wheel --universal
+	python -m build
 
 publish:
-	pip install 'twine>=1.5.0'
-	python setup.py sdist bdist_wheel --universal
-	twine upload dist/*.whl
-	rm -fr build dist .egg selfie.egg-info
+	python -m build
+	twine upload dist/*
+	rm -fr build dist *.egg-info
